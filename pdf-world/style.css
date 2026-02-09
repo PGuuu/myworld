@@ -1,5 +1,5 @@
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: #0b0f14; color: #e8eef6; font-family: ui-sans-serif, system-ui; }
+html, body { margin: 0; height: 100%; background: #141a22; color: #f2f6ff; font-family: ui-sans-serif, system-ui; }
 
 #hud {
   position: fixed;
@@ -34,8 +34,8 @@ html, body { margin: 0; height: 100%; background: #0b0f14; color: #e8eef6; font-
 #pager button:hover { background: rgba(255,255,255,0.12); }
 
 .right {
-  background: rgba(255,255,255,0.03);
-  border-left: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.06);
+  border-left: 1px solid rgba(255,255,255,0.12);
   pointer-events: auto;
 }
 
@@ -50,9 +50,9 @@ html, body { margin: 0; height: 100%; background: #0b0f14; color: #e8eef6; font-
 
 #viewer {
   height: calc(100% - 44px);
-  border: 1px solid rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.16);
   border-radius: 14px;
-  background: rgba(0,0,0,0.25);
+  background: rgba(0,0,0,0.18);
   padding: 12px;
   position: relative;
   overflow: hidden;
@@ -92,7 +92,7 @@ html, body { margin: 0; height: 100%; background: #0b0f14; color: #e8eef6; font-
 #dropOverlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.55);
+  background: rgba(0,0,0,0.45);
   display: grid;
   place-items: center;
   z-index: 50;
