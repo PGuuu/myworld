@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PDF World</title>
+  <link rel="stylesheet" href="./style.css" />
+  <!-- Importmap for Three.js -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <div class="left">
+      <div class="title">PDF World</div>
+      <div class="hint">把 PDF 拖進來 → 變成一本書；點書 → 右側預覽。資料會離線保存。</div>
+      <div class="actions">
+        <button id="btnClear">清空全部</button>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="panelHeader">
+        <div id="selectedTitle">尚未選取</div>
+        <div class="panelActions">
+          <button id="btnDelete" disabled>刪除</button>
+        </div>
+      </div>
+
+      <div id="viewer">
+        <div id="viewerEmpty">點選左邊世界裡的書本以預覽 PDF</div>
+        <canvas id="pdfCanvas"></canvas>
+        <div id="pager" class="hidden">
+          <button id="prevPage">上一頁</button>
+          <div id="pageInfo">Page 1 / 1</div>
+          <button id="nextPage">下一頁</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dropOverlay" class="hidden">
+    <div class="dropBox">
+      <div class="dropTitle">放開以匯入 PDF</div>
+      <div class="dropSub">會自動存到瀏覽器（IndexedDB）</div>
+    </div>
+  </div>
+
+  <!-- PDF.js (module) -->
+  <script type="module">
+    import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.mjs";
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.mjs";
+    window.__pdfjsLib = pdfjsLib; // expose for app.js
+  </script>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

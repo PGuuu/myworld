@@ -1,0 +1,112 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0b0f14; color: #e8eef6; font-family: ui-sans-serif, system-ui; }
+
+#hud {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  pointer-events: none;
+}
+
+.left, .right {
+  padding: 16px;
+  pointer-events: none;
+}
+
+.title { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.hint { opacity: 0.75; font-size: 13px; line-height: 1.4; margin-bottom: 12px; }
+
+.actions button,
+.panelActions button,
+#pager button {
+  pointer-events: auto;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.06);
+  color: #e8eef6;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.actions button:hover,
+.panelActions button:hover,
+#pager button:hover { background: rgba(255,255,255,0.12); }
+
+.right {
+  background: rgba(255,255,255,0.03);
+  border-left: 1px solid rgba(255,255,255,0.08);
+  pointer-events: auto;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+#selectedTitle { font-weight: 600; opacity: 0.9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 280px; }
+
+#viewer {
+  height: calc(100% - 44px);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 14px;
+  background: rgba(0,0,0,0.25);
+  padding: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+#viewerEmpty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0.65;
+  padding: 16px;
+  text-align: center;
+}
+
+#pdfCanvas {
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+
+#pager {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+#pageInfo { opacity: 0.85; font-size: 13px; }
+
+.hidden { display: none !important; }
+
+#dropOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  pointer-events: auto;
+}
+
+.dropBox {
+  border: 1px dashed rgba(255,255,255,0.35);
+  padding: 26px 28px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.06);
+  width: min(520px, 92vw);
+  text-align: center;
+}
+
+.dropTitle { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.dropSub { opacity: 0.8; font-size: 13px; }
